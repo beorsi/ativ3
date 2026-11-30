@@ -1,0 +1,5 @@
+flowchart TB
+  UI[HTML + Bootstrap 5] --> APP[JavaScript / regras de negócio]
+  APP --> AUTH[Supabase Auth]
+  APP --> DB[(Supabase PostgreSQL)]
+  DB --> RLS[Row Level Security]

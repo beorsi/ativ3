@@ -1,0 +1,17 @@
+classDiagram
+  class Usuario { +UUID id +String nome +String email +autenticar() }
+  class Aluno { +matricular() +cancelarMatricula() +confirmarSemestre() }
+  class Professor { +consultarTurmas() }
+  class Secretaria { +cadastrarDisciplina() +acompanharOferta() }
+  class Curso { +UUID id +String nome +int creditos }
+  class Disciplina { +UUID id +String codigo +String nome +int creditos +Tipo tipo +int vagas +situacao() }
+  class PeriodoMatricula { +Date inicio +Date fim +estaAberto() }
+  class Matricula { +UUID id +Status status +Date criadaEm +confirmar() +cancelar() }
+  Usuario <|-- Aluno
+  Usuario <|-- Professor
+  Usuario <|-- Secretaria
+  Curso "1" o-- "*" Disciplina
+  Professor "1" --> "*" Disciplina
+  Aluno "1" --> "*" Matricula
+  Disciplina "1" --> "*" Matricula
+  PeriodoMatricula "1" --> "*" Matricula

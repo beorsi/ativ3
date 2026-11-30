@@ -1,0 +1,12 @@
+flowchart LR
+  A[Aluno] --> L((Autenticar))
+  A --> C((Consultar disciplinas))
+  A --> M((Realizar matrícula))
+  A --> X((Cancelar matrícula))
+  A --> F((Confirmar semestre))
+  P[Professor] --> L
+  P --> T((Consultar turmas e alunos))
+  S[Secretaria] --> L
+  S --> G((Gerenciar disciplinas))
+  S --> O((Acompanhar ofertas))
+  F --> B[Sistema de cobranças]
