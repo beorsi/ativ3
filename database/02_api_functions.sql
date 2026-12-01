@@ -1,3 +1,5 @@
+begin;
+
 create table if not exists public.billing_notifications (
   id uuid primary key default gen_random_uuid(),
   student_id uuid not null references public.profiles(id) on delete cascade,
@@ -22,10 +24,12 @@ returns public.user_role language sql stable security definer set search_path = 
 as $$ select role from public.profiles where id = auth.uid() $$;
 
 drop policy if exists "profiles own read" on public.profiles;
+drop policy if exists "profiles authenticated read" on public.profiles;
 create policy "profiles authenticated read" on public.profiles for select to authenticated
 using (id = auth.uid() or public.current_user_role() in ('professor','secretary'));
 
 drop policy if exists "student reads own enrollments" on public.enrollments;
+drop policy if exists "enrollments authorized read" on public.enrollments;
 create policy "enrollments authorized read" on public.enrollments for select to authenticated
 using (student_id = auth.uid() or public.current_user_role() in ('professor','secretary'));
 
@@ -112,3 +116,7 @@ end;
 $$;
 
 grant execute on function public.confirm_semester_enrollment() to authenticated;
+
+notify pgrst, 'reload schema';
+
+commit;

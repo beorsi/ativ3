@@ -119,6 +119,9 @@ window.toggleEnrollment = async function(subjectId) {
   try {
     if (existing) {
       const { error } = await db.rpc('cancel_enrollment', { requested_enrollment_id: existing.id });
+      if (error?.code === 'PGRST202') {
+        throw new Error('O cancelamento está indisponível. Execute database/02_api_functions.sql no SQL Editor do Supabase.');
+      }
       if (error) throw error;
       showAlert(existing.status === 'confirmed' ? 'Matrícula cancelada e cobrança atualizada.' : 'Disciplina removida.', 'warning');
     } else {

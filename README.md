@@ -15,6 +15,8 @@ Abra `index.html` com um servidor local (por exemplo, Live Server no VS Code). A
 5. Copie a URL e a chave pública publishable para `js/config.js`.
 6. Nunca coloque uma chave secret ou `service_role` no navegador.
 
+Se a API retornar `PGRST202` ao cancelar uma matrícula, execute novamente o arquivo [02_api_functions.sql](database/02_api_functions.sql) no SQL Editor do projeto configurado em `js/config.js`. O script instala a função de cancelamento e solicita a atualização do cache de esquema do PostgREST.
+
 ## Requisitos implementados
 
 - Login por perfil, com Supabase Auth quando configurado.

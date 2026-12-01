@@ -1,7 +1,22 @@
 :root { --ink:#172033; --soft:#f4f7fb; --primary:#1357b8; }
 body { background:var(--soft); color:var(--ink); min-height:100vh; }
 .navbar { background:linear-gradient(90deg,#0b3f8f,#1769d2)!important; }
-.dashboard-header { background:linear-gradient(120deg,#0d47a1,#1976d2 60%,#42a5f5); box-shadow:0 14px 34px rgba(13,71,161,.2); }
+.dashboard-header {
+  background-color:#0d47a1;
+  background-image:linear-gradient(100deg,#0d47a1 18%,rgba(13,71,161,.94) 45%,rgba(13,51,111,.65)),
+    url("../assets/students-studying.jpg");
+  background-position:center, right 42%;
+  background-repeat:no-repeat;
+  background-size:cover, max(58%, 340px) auto;
+  box-shadow:0 14px 34px rgba(13,71,161,.2);
+}
+.login-photo {
+  background:#0d47a1 linear-gradient(145deg,rgba(13,71,161,.06),rgba(13,51,111,.35));
+  background-image:linear-gradient(145deg,rgba(13,71,161,.06),rgba(13,51,111,.35)),
+    url("../assets/students-on-campus.jpg");
+  background-position:center, center 40%;
+  background-size:cover;
+}
 .card { border-radius:1rem; }
 .demo-box { background:#eef5ff; border:1px solid #cfe2ff; border-radius:.75rem; padding:1rem; color:#19467c; }
 .metric .card-body { display:flex; flex-direction:column; gap:.4rem; }
@@ -13,3 +28,40 @@ body { background:var(--soft); color:var(--ink); min-height:100vh; }
 .search { max-width:190px; }
 .empty-state { text-align:center; color:#6c757d; padding:2rem 1rem; border:1px dashed #ced4da; border-radius:.75rem; }
 @media (max-width:576px) { .search { max-width:140px; } }
+
+.dashboard-photo-credits { display:none; }
+
+@media (min-width:1620px) {
+  #appView { position:relative; }
+
+  #appView::before,
+  #appView::after {
+    content:"";
+    position:absolute;
+    top:0;
+    width:min(220px, calc((100vw - 1320px) / 2 - 38px));
+    height:clamp(320px, 48vh, 500px);
+    border-radius:1rem;
+    background-size:cover;
+    box-shadow:0 8px 24px rgba(13,71,161,.12);
+    pointer-events:none;
+  }
+
+  #appView::before {
+    right:calc(100% + 24px);
+    height:auto;
+    aspect-ratio:800 / 533;
+    background-image:url("../assets/campus-break.jpg");
+    background-position:center;
+    background-size:contain;
+    background-repeat:no-repeat;
+  }
+
+  #appView::after {
+    left:calc(100% + 24px);
+    background-image:url("../assets/campus-friends.jpg");
+    background-position:52% center;
+  }
+
+  #appView:not(.d-none) + footer .dashboard-photo-credits { display:inline; }
+}
